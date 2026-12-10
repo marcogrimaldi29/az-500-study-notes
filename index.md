@@ -37,6 +37,7 @@ Weights from the final AZ-500 skills outline (updated 22 January 2026), which th
 ```mermaid
 %%{init: {"pie": {"textPosition": 0.75}, "themeVariables": {"pieOuterStrokeWidth": "2px"}} }%%
 pie title AZ-500 Exam Domain Weights
+    accTitle: AZ-500 exam domain weights (final skills outline)
     "Identity & Access" : 20
     "Networking" : 25
     "Compute / Storage / DBs" : 25

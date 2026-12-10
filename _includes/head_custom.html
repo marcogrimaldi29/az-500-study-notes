@@ -73,6 +73,115 @@
 })();
 </script>
 
+<!-- ── Accessibility helpers ─────────────────────────────────
+  1. Wide tables that scroll sideways become focusable, labelled
+     regions, so keyboard users can scroll them with the arrow keys.
+     They leave the Tab order again when they fit.
+  2. Code blocks (already focusable in Just the Docs) get a name.
+  3. The disabled checklist boxes get their item text as a label.
+  4. Diagrams Mermaid can't name with accTitle (mindmaps) are named
+     after the heading that introduces them.
+───────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  function text(el) {
+    return (el.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  // Region names must be unique on a page, so repeats get a number.
+  function uniqueName(name, used) {
+    var n = 1, out = name;
+    while (used[out]) out = name + " (" + (++n) + ")";
+    used[out] = true;
+    return out;
+  }
+
+  function labelScrollers() {
+    var used = {};
+    document.querySelectorAll(".main-content .table-wrapper").forEach(function (wrap) {
+      if (wrap.scrollWidth > wrap.clientWidth + 1) {
+        var heads = Array.prototype.map.call(wrap.querySelectorAll("thead th"), text)
+          .filter(Boolean).slice(0, 4).join(", ");
+        wrap.setAttribute("tabindex", "0");
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", uniqueName(heads ? "Table: " + heads : "Table", used));
+      } else {
+        wrap.removeAttribute("tabindex");
+        wrap.removeAttribute("role");
+        wrap.removeAttribute("aria-label");
+      }
+    });
+  }
+
+  function labelCode() {
+    var used = {};
+    document.querySelectorAll("div.highlighter-rouge > div.highlight[tabindex]").forEach(function (block) {
+      var match = (block.parentElement.className || "").match(/language-(\w+)/);
+      var lang = match && match[1] !== "plaintext" ? " " + match[1].toUpperCase() : "";
+      var section = headingBefore(block.parentElement);
+      block.setAttribute("role", "region");
+      block.setAttribute("aria-label", uniqueName("Code" + lang + (section ? ": " + section : ""), used));
+    });
+  }
+
+  function labelChecklist() {
+    document.querySelectorAll(".task-list-item-checkbox").forEach(function (box) {
+      var item = box.closest("li");
+      if (item && !box.hasAttribute("aria-label")) box.setAttribute("aria-label", text(item));
+    });
+  }
+
+  function headingBefore(el) {
+    for (var node = el; node && node !== document.body; node = node.parentElement) {
+      for (var prev = node.previousElementSibling; prev; prev = prev.previousElementSibling) {
+        if (/^H[1-6]$/.test(prev.tagName)) return text(prev);
+      }
+    }
+    return "";
+  }
+
+  function labelDiagrams() {
+    document.querySelectorAll(".language-mermaid svg").forEach(function (svg) {
+      if (svg.hasAttribute("aria-labelledby") || svg.hasAttribute("aria-label") || svg.querySelector("title")) return;
+      var name = headingBefore(svg.closest("pre") || svg);
+      var kind = svg.getAttribute("aria-roledescription") === "mindmap" ? "mind map" : "diagram";
+      // Drop the heading's leading emoji, which screen readers would read out first.
+      name = name.replace(/^[^A-Za-z0-9]+/, "");
+      if (name) svg.setAttribute("aria-label", name + " (" + kind + ")");
+    });
+  }
+
+  function init() {
+    labelScrollers();
+    labelCode();
+    labelChecklist();
+    // Mermaid draws diagrams after load, so name them as they appear.
+    var pending = document.querySelectorAll(".language-mermaid");
+    if (pending.length && "MutationObserver" in window) {
+      // Mermaid adds its own name (from accTitle) just after inserting the SVG,
+      // so wait a moment and only fill in the diagrams still without one.
+      var later;
+      new MutationObserver(function () {
+        clearTimeout(later);
+        later = setTimeout(labelDiagrams, 100);
+      }).observe(document.querySelector(".main-content") || document.body,
+        { childList: true, subtree: true });
+    }
+    var timer;
+    window.addEventListener("resize", function () {
+      clearTimeout(timer);
+      timer = setTimeout(labelScrollers, 150);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
 <!-- Related to Umami -->
 <!-- Umami Analytics - GDPR-friendly / cookieless configuration --> 
 {%- if jekyll.environment == "production" -%}

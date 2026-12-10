@@ -33,6 +33,7 @@ Zero Trust is Microsoft's overarching security model for Azure. It replaces the 
 
 ```mermaid
 flowchart TD
+    accTitle: Zero Trust architecture
     subgraph ZT["🔒 Zero Trust Principles"]
         VP["✅ Verify Explicitly\nAlways authenticate & authorise\nbased on all available data points"]
         LP["🔽 Use Least Privilege Access\nLimit user access with JIT/JEA\nrisk-based adaptive policies"]
@@ -69,6 +70,7 @@ Azure security uses **layered defences** — if one layer fails, others compensa
 
 ```mermaid
 graph TD
+    accTitle: Defence in depth layers
     subgraph DID["🛡️ Defence in Depth — Azure Layers"]
         direction TB
         L1["🌐 Perimeter\nDDoS Protection, Azure Firewall, WAF"]
@@ -115,6 +117,7 @@ Understanding which security controls **Microsoft owns vs you own** is fundament
 
 ```mermaid
 graph LR
+    accTitle: Shared responsibility model
     subgraph MS["Microsoft Responsible"]
         PH["Physical\nDatacenters"]
         HOST["Host\nInfrastructure"]
@@ -163,6 +166,7 @@ Azure Key Vault underpins AZ-500 security across almost every domain. Know it de
 
 ```mermaid
 flowchart LR
+    accTitle: Azure Key Vault as a foundation service
     subgraph KV["🔑 Azure Key Vault"]
         SEC["🔐 Secrets\nPasswords, connection strings\nAPI keys"]
         CERT["📜 Certificates\nX.509 certs, TLS/SSL\nauto-renewal"]
@@ -202,7 +206,7 @@ flowchart LR
 
 A common exam trap — know when to use each:
 
-| | Azure Policy | Azure RBAC |
+| <span class="sr-only">Aspect</span> | Azure Policy | Azure RBAC |
 |--|-------------|-----------|
 | **Purpose** | Enforce resource **configuration** | Control **who can do what** |
 | **Example** | "All VMs must have ADE enabled" | "User can only read VMs in RG-Prod" |
