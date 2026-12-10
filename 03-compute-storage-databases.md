@@ -70,6 +70,7 @@ Bastion provides **browser-based RDP/SSH access** to VMs without exposing them w
 
 ```mermaid
 flowchart LR
+    accTitle: Azure Bastion connection flow
     USER["👤 Admin\n(Browser)"]
     PORTAL["Azure Portal\n/ Bastion URL"]
     BASTION["Azure Bastion\n(Managed PaaS)\nPublic IP in AzureBastionSubnet"]
@@ -99,6 +100,7 @@ JIT locks down management ports (RDP 3389, SSH 22) and only opens them **on-dema
 
 ```mermaid
 sequenceDiagram
+    accTitle: Just-in-time VM access sequence
     participant Admin
     participant Defender as Defender for Cloud
     participant NSG
@@ -177,6 +179,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
+    accTitle: Encryption types comparison
     subgraph SSE["Server-Side Encryption (SSE)\n— Default for all Azure disks"]
         PMK["Platform-Managed Keys\n(PMK) — Microsoft manages keys\n✅ Default — no config required"]
         CMK["Customer-Managed Keys\n(CMK/BYOK) — Your keys in Key Vault\n✅ Regulatory compliance"]
@@ -217,6 +220,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: Storage access control methods
     subgraph ACCESS["Storage Access Methods (best → worst security)"]
         direction TB
         MI2["1. Managed Identity\n+ RBAC roles ✅ Best"]
@@ -264,6 +268,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
+    accTitle: SQL security architecture
     subgraph AUTH["Authentication"]
         SA["SQL Authentication\n(username/password)"]
         ENTRA["Microsoft Entra Auth\n(Entra ID users/groups/MI) ✅"]
@@ -330,6 +335,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: Key Vault network settings
     subgraph NETWORK["Key Vault Network Access"]
         PUB["Public Endpoint\n(all networks) — default"]
         SEL["Public Endpoint\n(selected VNets/IPs)"]
@@ -360,6 +366,7 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
+    accTitle: Key Vault key rotation sequence
     participant KV as Key Vault
     participant EG as Event Grid
     participant AF as Azure Function / Logic App

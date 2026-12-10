@@ -66,6 +66,7 @@ NSGs are stateful L3/L4 packet filters applied to **NICs or Subnets**.
 
 ```mermaid
 flowchart TD
+    accTitle: NSG rule evaluation
     INBOUND["Inbound Traffic"]
     SUBNET_NSG["Subnet NSG\n(evaluated first)"]
     NIC_NSG["NIC NSG\n(evaluated second)"]
@@ -123,6 +124,7 @@ ASGs let you group VMs **logically by workload** rather than by IP address, then
 
 ```mermaid
 flowchart LR
+    accTitle: Application security groups
     subgraph ASGS["Application Security Groups"]
         WEB_ASG["ASG: WebServers\n(VM-web-1, VM-web-2)"]
         APP_ASG["ASG: AppServers\n(VM-app-1, VM-app-2)"]
@@ -194,6 +196,7 @@ UDRs override Azure's default system routes to **force traffic through security 
 
 ```mermaid
 flowchart TD
+    accTitle: Private endpoint vs service endpoint
     subgraph PE["✅ Private Endpoint (recommended)"]
         VM_PE["VM in VNet"]
         PRIV_IP["Private IP in your VNet\n10.0.1.5"]
@@ -252,6 +255,7 @@ Azure Firewall is a **managed, stateful, cloud-native L7 firewall** with built-i
 
 ```mermaid
 flowchart TD
+    accTitle: Azure Firewall rule types and processing order
     TRAFFIC["Inbound/Outbound Traffic"]
     DNAT["1️⃣ DNAT Rules\n(Inbound NAT — public IP → internal)"]
     NET["2️⃣ Network Rules\n(L3/L4 — IP, port, protocol)"]
@@ -283,6 +287,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: Web Application Firewall traffic flow
     INTERNET["🌐 Internet"]
     WAF_FD["WAF on\nAzure Front Door\n(Global CDN + WAF)"]
     WAF_AG["WAF on\nApp Gateway\n(Regional L7 LB + WAF)"]

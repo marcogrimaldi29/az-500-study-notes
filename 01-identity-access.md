@@ -67,6 +67,7 @@ mindmap
 
 ```mermaid
 graph TD
+    accTitle: RBAC scope hierarchy
     MG["🏢 Management Group\n(Broadest scope)"]
     SUB["📦 Subscription"]
     RG["📁 Resource Group"]
@@ -129,6 +130,7 @@ PIM provides **just-in-time (JIT)** privileged access and eliminates standing ad
 
 ```mermaid
 flowchart LR
+    accTitle: PIM assignment types
     subgraph TYPES["Assignment Types"]
         ELIG["🟡 Eligible\nUser can activate the role\nwhen needed. Requires MFA\n+ justification + approval."]
         ACTIVE["🟢 Active\nUser has the role\npermanently active.\nHigh-risk — avoid."]
@@ -196,6 +198,7 @@ Conditional Access (CA) is the **Zero Trust policy engine** for Entra ID — it 
 
 ```mermaid
 flowchart TD
+    accTitle: Conditional Access policy decision flow
     SIGNIN["User Sign-in Attempt"]
     SIGNALS["Evaluate Signals"]
 
@@ -253,6 +256,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: App registration vs enterprise application
     subgraph APPREG["📋 App Registration\n(Identity definition)"]
         APPID["Application ID\n(client ID)"]
         CREDS["Credentials\n(client secret / certificate)"]
@@ -293,6 +297,7 @@ Managed Identities eliminate the need to store credentials in code or config fil
 
 ```mermaid
 flowchart LR
+    accTitle: How managed identities access Azure resources
     subgraph RES["Azure Resource\n(e.g., VM, Function, AKS)"]
         MI["Managed Identity\n(auto-created service principal)"]
     end

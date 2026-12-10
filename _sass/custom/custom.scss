@@ -125,3 +125,106 @@ body .support-actions a.support-star:hover { background: #1e3a5f; border-color: 
 // LinkedIn's own blue in both themes, lightening on hover.
 body .support-actions a.support-linkedin       { background: #0a66c2; border-color: #0a66c2; color: #ffffff; }
 body .support-actions a.support-linkedin:hover { background: #1275d1; border-color: #1275d1; color: #ffffff; }
+
+// ============================================================
+// Accessibility (WCAG 2.2 AA) — contrast and focus fixes
+// Brand colours stay for backgrounds, borders and bars; the shades
+// below are text-only and were measured against their real background.
+// ============================================================
+
+// ── Sidebar navigation (navy #0d1b2a) ───────────────────────
+.site-nav .nav-list .nav-list-item .nav-list-link { color: #d6e0ec; }   // 13.0:1
+.site-nav .nav-list .nav-list-item .nav-list-link:hover,
+.site-nav .nav-list .nav-list-item .nav-list-link.active { color: #ffffff; } // ≥14.6:1 on both gradient stops
+
+// "This site uses Just the Docs" at the foot of the sidebar
+.side-bar .site-footer { color: #b8c4d0; }                              // 9.8:1
+.side-bar .site-footer a { color: #9ec5ff; text-decoration: underline; } // 9.8:1
+
+// Auxiliary link: inside the navy drawer below md, on the light header above it
+.aux-nav .aux-nav-list-item .site-button { color: #9ec5ff; }          // 9.8:1 on #0d1b2a
+@include mq(md) {
+  .aux-nav .aux-nav-list-item .site-button { color: $link-color; }
+}
+
+// Menu (hamburger) icon and other header icons
+.site-header .icon { color: #d6e0ec; }                                  // 13.0:1 (non-text)
+
+// ── Search ───────────────────────────────────────────────────
+// Below md, and whenever search is open, the field sits on #1b2a3b.
+.search-input { color: #f8fafc; }                                       // 13.9:1
+.search-input::placeholder { color: #aab4be; opacity: 1; }              // 6.9:1
+.search-label .search-icon,
+.search-input:focus + .search-label .search-icon { color: #aab4be; }
+
+@include mq(md) {
+  // Closed search field on the light header strip (#f8fafc)
+  .search-input { color: #0d1b2a; }
+  .search-input::placeholder { color: #5c5962; }                        // 6.6:1
+  .search-label .search-icon,
+  .search-input:focus + .search-label .search-icon { color: #5c5962; }
+
+  .search-active .search-input { color: #f8fafc; }
+  .search-active .search-input::placeholder { color: #aab4be; }
+  .search-active .search-label .search-icon,
+  .search-active .search-input:focus + .search-label .search-icon { color: #aab4be; } // 6.9:1
+}
+
+// Results panel (#1b2a3b)
+.search-results .search-result { color: #9ec5ff; }                      // 8.3:1
+.search-results .search-result-doc.search-result-doc-parent { opacity: 1; color: #aab4be; } // 6.9:1
+.search-results .search-result-doc .search-result-icon { color: #9ec5ff; }
+.search-no-result { color: #f8fafc; }
+
+// The result picked with the arrow keys (or the mouse) must be visible.
+.search-results .search-result:hover,
+.search-results .search-result.active {
+  background-color: #0d1b2a;                                            // #9ec5ff on it: 9.8:1
+  box-shadow: inset 0 0 0 2px #9ec5ff;
+}
+
+// ── Callout titles ───────────────────────────────────────────
+// Darker text-only red; the red border bar keeps the brand colour.
+p.retired::before,
+blockquote.retired::before { color: #a3241a; }                          // 7.1:1 on #f8fafc
+
+// ── Numbered list markers ────────────────────────────────────
+.main-content ol > li::before { color: #5c5962; }                       // 6.6:1
+
+// ── Code blocks (#1b2a3b) — high-contrast dark highlighting ──
+div.highlighter-rouge .highlight,
+div.highlighter-rouge .highlight pre,
+div.highlighter-rouge .highlight code { color: #e6edf3; }               // 12.3:1
+
+div.highlighter-rouge .highlight {
+  // Comments and preprocessor lines
+  .c, .ch, .cd, .cm, .cpf, .c1, .cs, .cp { color: #9fb0c2; font-style: italic; } // 6.6:1
+  // Keywords and operator words
+  .k, .kd, .kn, .kp, .kr, .kt, .kv, .ow { color: #ff7b72; }            // 5.8:1
+  // Strings
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: #a5d6ff; } // 9.5:1
+  // Keys, attributes, tags, variables and built-ins
+  .na, .nl, .nt, .py, .nv, .vc, .vg, .vi, .vm, .nb, .bp { color: #ffa657; } // 7.5:1
+  // Numbers and constants
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx, .kc, .no { color: #79c0ff; }  // 7.5:1
+  // Functions, classes, namespaces, decorators
+  .nf, .fm, .nc, .nn, .ne, .nd, .ni { color: #d2a8ff; }                 // 7.5:1
+  // Punctuation, operators, plain names and whitespace use the base colour
+  .p, .pi, .o, .n, .nx, .w, .err { color: inherit; background: none; }
+}
+
+// Copy button: visible icon on the dark code background, clear focus ring.
+div.highlighter-rouge > button svg { fill: #d6e0ec; }                    // 10.9:1
+div.highlighter-rouge > button:focus { outline: 2px solid #9ec5ff; }     // 8.3:1
+
+// ── Mermaid mindmaps ─────────────────────────────────────────
+// Mermaid's default third branch is #c386ff with white labels (2.6:1).
+svg[aria-roledescription="mindmap"] .section-2 text { fill: #0d1b2a !important; } // ≈7.9:1
+
+// ── Focusable regions that scroll sideways ───────────────────
+// Labelled and made focusable by the script in _includes/head_custom.html.
+.table-wrapper:focus-visible,
+div.highlighter-rouge .highlight:focus-visible {
+  outline: 2px solid #2c5282;                                           // 7.6:1 on the page
+  outline-offset: 2px;
+}

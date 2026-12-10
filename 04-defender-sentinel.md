@@ -70,6 +70,7 @@ mindmap
 
 ```mermaid
 flowchart TD
+    accTitle: Azure Policy definition structure
     subgraph POLICY["Azure Policy Objects"]
         DEF["📋 Policy Definition\nA single rule: IF condition THEN effect\nExample: 'Require TDE on SQL'"]
         INIT["📦 Initiative (Policy Set)\nCollection of related policies\nExample: MCSB initiative"]
@@ -106,6 +107,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    accTitle: Microsoft Defender for Cloud architecture
     subgraph CSPM["☁️ CSPM\n(Cloud Security Posture Management)"]
         SS["Secure Score\n(overall posture rating)"]
         REC["Recommendations\n(actionable fixes)"]
@@ -144,6 +146,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: How Secure Score works
     RES2["Azure Resources\n(assessed by Defender)"]
     RECS["Security Recommendations\n(mapped to MCSB controls)"]
     CTRL["Security Controls\n(grouped recommendations)"]
@@ -212,6 +215,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: Defender for DevOps connections
     GH["GitHub"]
     ADO["Azure DevOps"]
     GL["GitLab"]
@@ -252,6 +256,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
+    accTitle: Microsoft Sentinel architecture
     subgraph SOURCES["📡 Data Sources"]
         NATIVE["Azure Native\n(Defender for Cloud\nEntra ID, Activity Logs)"]
         MSFT["Microsoft Services\n(M365, Defender XDR)"]
@@ -307,6 +312,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: Microsoft Sentinel automation flow
     INCIDENT["🚨 Incident Created"]
 
     subgraph AUTOMATION["⚡ Automation Rules\n(immediate, in-Sentinel)"]
@@ -341,6 +347,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: Data collection rule architecture
     subgraph SOURCES2["Data Sources"]
         VM_MON["Windows/Linux VMs\n(via AMA agent)"]
         APP_INS["Application\nInsights"]

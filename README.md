@@ -145,7 +145,7 @@ These notes are hosted on **GitHub Pages** and published as a searchable website
 
 👉 **[📘 AZ-500 Study Notes](https://marcogrimaldi29.com/az-500-study-notes/)**
 
-The site includes full-text search, Mermaid diagram rendering, and mobile-friendly navigation for on-the-go review. 
+The site includes full-text search, Mermaid diagram rendering, and mobile-friendly navigation for on-the-go review, and it aims to meet WCAG 2.2 AA (see the [accessibility statement](.github/ACCESSIBILITY.md)).
 
 These notes are designed to be a structured, exam-focused summary of the most important concepts and services based on the official [Microsoft AZ-500 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-500) and its criteria. They follow the final AZ-500 skills outline (22 January 2026) and are kept as an archived reference now that the exam has retired.
 
@@ -173,7 +173,7 @@ This site uses [Umami](https://umami.is/) for privacy-friendly analytics.
 
 ## 🐞 Spotted a Mistake?
 
-Azure security services change fast, so if something here is wrong or out of date, please [report an issue](https://github.com/marcogrimaldi29/az-500-study-notes/issues).
+Azure security services change fast, so if something here is wrong or out of date, please [report an issue](https://github.com/marcogrimaldi29/az-500-study-notes/issues). The [contributing guide](.github/CONTRIBUTING.md) explains what makes a report easy to fix.
 
 ---
 

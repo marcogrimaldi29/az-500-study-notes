@@ -52,6 +52,7 @@ mermaid: true
 
 ```mermaid
 flowchart TD
+    accTitle: AZ-500 security decision tree
     Q1{"Need to protect\nidentity?"}
     Q1 -->|Users| CA["Conditional Access\n+ MFA + PIM"]
     Q1 -->|Apps/Services| MI3["Managed Identity\nor Service Principal\n+ RBAC"]
@@ -83,7 +84,7 @@ flowchart TD
 
 ### Private Endpoint vs Service Endpoint
 
-| | Private Endpoint | Service Endpoint |
+| <span class="sr-only">Feature</span> | Private Endpoint | Service Endpoint |
 |--|----------------|-----------------|
 | Traffic stays in VNet | ✅ Yes | ❌ No (uses public IP) |
 | On-prem access | ✅ Yes | ❌ No |
@@ -94,7 +95,7 @@ flowchart TD
 
 ### Azure Firewall vs NSG vs WAF
 
-| | Azure Firewall | NSG | WAF |
+| <span class="sr-only">Feature</span> | Azure Firewall | NSG | WAF |
 |--|---------------|-----|-----|
 | Layer | L3–L7 (FQDN) | L3–L4 | L7 (HTTP/S) |
 | Managed service | ✅ Yes | Partially | ✅ Yes |
@@ -105,7 +106,7 @@ flowchart TD
 
 ### System-Assigned vs User-Assigned Managed Identity
 
-| | System-Assigned | User-Assigned |
+| <span class="sr-only">Feature</span> | System-Assigned | User-Assigned |
 |--|----------------|---------------|
 | Lifecycle | Tied to resource | Independent |
 | Shareable | ❌ No | ✅ Yes (multi-resource) |
@@ -114,7 +115,7 @@ flowchart TD
 
 ### Dynamic Data Masking vs Always Encrypted
 
-| | Dynamic Data Masking | Always Encrypted |
+| <span class="sr-only">Feature</span> | Dynamic Data Masking | Always Encrypted |
 |--|---------------------|-----------------|
 | Who sees plaintext | Privileged users only | Only client app with key |
 | Encryption location | Server-side (display) | Client-side |
@@ -123,7 +124,7 @@ flowchart TD
 
 ### Vault Access Policies vs Azure RBAC for Key Vault
 
-| | Vault Access Policies | Azure RBAC |
+| <span class="sr-only">Feature</span> | Vault Access Policies | Azure RBAC |
 |--|----------------------|-----------|
 | Granularity | Per object type | Per individual object |
 | Audit | Basic | Full RBAC audit log |
